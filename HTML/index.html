@@ -1,0 +1,904 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourDataAnalyst</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #2f5bf6;
+            --brand-blue-dark: #2646d1;
+            --purple: #7c3aed;
+            --purple-soft: #f1e9fe;
+            --green: #1f9d55;
+            --green-soft: #e5f8ec;
+            --red: #e0343f;
+            --red-soft: #fde8ea;
+            --orange: #c9760a;
+            --orange-soft: #fdf0d5;
+            --ink: #12162b;
+            --muted: #6b7280;
+            --line: #eef0f5;
+            --bg: #f6f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #20232b;
+            display: flex;
+            justify-content: center;
+            color: var(--ink);
+        }
+
+        .phone-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            padding: 20px 20px 110px;
+        }
+
+        .screen.active-screen {
+            display: block;
+        }
+
+        .auth-wrap {
+            padding-top: 48px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 20px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #4f6bf6, var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(79, 107, 246, .35);
+        }
+
+        .brand-logo i {
+            font-size: 2.4rem;
+            color: #fff;
+        }
+
+        .brand-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .brand-sub {
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .tab-toggle {
+            display: flex;
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 6px;
+            margin-bottom: 26px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: .2s;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--brand-blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+        }
+
+        .input-icon-group {
+            position: relative;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-icon-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .input-icon-group .form-control {
+            padding: 14px 44px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+        }
+
+        .input-icon-group .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(47, 91, 246, .15);
+            border-color: var(--brand-blue);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .remember-row {
+            margin-bottom: 22px;
+            font-size: .9rem;
+        }
+
+        .forgot-link {
+            color: var(--brand-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .btn-primary-brand {
+            background: var(--brand-blue);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 22px;
+            transition: .2s;
+            width: 100%;
+        }
+
+        .btn-primary-brand:hover {
+            background: var(--brand-blue-dark);
+            color: #fff;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 20px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .divider span {
+            padding: 0 12px;
+        }
+
+        .btn-outline-social {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--ink);
+            width: 100%;
+        }
+
+        .btn-outline-social:hover {
+            background: var(--bg);
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 8px 0 18px;
+        }
+
+        .icon-btn {
+            border: none;
+            background: var(--bg);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            color: var(--ink);
+        }
+
+        .avatar-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dbe4ff;
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+        }
+
+        .day-strip {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            gap: 4px;
+        }
+
+        .day-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 4px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: .8rem;
+            color: var(--muted);
+            font-weight: 600;
+            min-width: 44px;
+        }
+
+        .day-item .day-num {
+            display: block;
+            font-size: 1rem;
+            margin-top: 4px;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .day-item.active {
+            background: var(--brand-blue);
+            color: #fff;
+        }
+
+        .day-item.active .day-num {
+            color: #fff;
+        }
+
+        .ai-box {
+            background: var(--purple-soft);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .ai-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #e3d4fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--purple);
+            font-size: 1.1rem;
+        }
+
+        .ai-title {
+            color: var(--purple);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ai-text p {
+            color: #3a2f57;
+            font-size: .92rem;
+            margin: 0;
+        }
+
+        .ai-close {
+            position: absolute;
+            right: 14px;
+            top: 16px;
+            border: none;
+            background: transparent;
+            color: var(--purple);
+            cursor: pointer;
+        }
+
+        .stat-hero {
+            background: linear-gradient(135deg, var(--brand-blue), #5478ff);
+            border-radius: 22px;
+            padding: 24px;
+            color: #fff;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .95rem;
+            opacity: .9;
+            margin-bottom: 14px;
+        }
+
+        .stat-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+        }
+
+        .stat-hero-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .stat-hero-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: .85rem;
+        }
+
+        .tag-pill.up {
+            background: rgba(255, 255, 255, .2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .tag-plain {
+            padding: 6px 4px;
+            opacity: .9;
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .mini-card {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            position: relative;
+        }
+
+        .mini-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--purple-soft);
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 26px;
+        }
+
+        .mini-up {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--green-soft);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+        }
+
+        .mini-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .mini-label {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 6px;
+        }
+
+        .mini-delta {
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .mini-delta.up { color: var(--green); }
+        .mini-delta.down { color: var(--red); }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title-row {
+            margin-top: 6px;
+        }
+
+        .total-pill {
+            background: var(--purple-soft);
+            color: var(--brand-blue);
+            font-weight: 700;
+            font-size: .8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .ask-box {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .ask-input {
+            width: 100%;
+            border: none;
+            resize: none;
+            outline: none;
+            font-size: .92rem;
+            color: var(--ink);
+            background: transparent;
+        }
+
+        .ask-input::placeholder {
+            color: #9aa0ac;
+        }
+
+        .ask-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .chip-btn {
+            border: 1px solid var(--line);
+            background: var(--bg);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: .8rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .send-btn {
+            margin-left: auto;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: none;
+            color: #b7bcc7;
+        }
+
+        .ask-box:focus-within .send-btn {
+            background: var(--brand-blue);
+            color: #fff;
+        }
+
+        .suggestion-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            margin-bottom: 26px;
+            padding-bottom: 4px;
+        }
+
+        .suggestion-chip {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: .85rem;
+            white-space: nowrap;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .suggestion-chip:hover { background: var(--bg); }
+
+        .timeline {
+            position: relative;
+            padding-left: 56px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--line);
+        }
+
+        .job-row {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .job-time {
+            position: absolute;
+            left: -56px;
+            top: 18px;
+            width: 44px;
+            text-align: right;
+            font-size: .78rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .job-dot {
+            position: absolute;
+            left: -19px;
+            top: 22px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .job-dot.completed { background: var(--green); box-shadow: 0 0 0 6px var(--green-soft); }
+        .job-dot.failed { background: var(--red); box-shadow: 0 0 0 6px var(--red-soft); }
+        .job-dot.pending { background: var(--orange); box-shadow: 0 0 0 6px var(--orange-soft); }
+        .job-dot.processing { background: var(--brand-blue); box-shadow: 0 0 0 6px #e1e9ff; }
+
+        .job-card {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            background: #fff;
+        }
+
+        .job-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 10px;
+        }
+
+        .job-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .job-tag {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-size: .78rem;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .job-person {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: .88rem;
+        }
+
+        .person-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #dbe4ff;
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .68rem;
+            font-weight: 700;
+        }
+
+        .job-id {
+            color: #c3c7d1;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .status-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: .82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .status-pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-pill.completed { background: var(--green-soft); color: var(--green); }
+        .status-pill.failed { background: var(--red-soft); color: var(--red); }
+        .status-pill.pending { background: var(--orange-soft); color: var(--orange); }
+        .status-pill.processing { background: #e1e9ff; color: var(--brand-blue); }
+
+        .upload-fab {
+            position: fixed;
+            bottom: 78px;
+            right: calc(50% - 240px + 20px);
+            background: var(--brand-blue);
+            color: #fff;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 14px 28px rgba(47, 91, 246, .35);
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .upload-fab { right: 20px; }
+        }
+
+        .browser-chrome {
+            position: sticky;
+            bottom: 0;
+            background: #14161c;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+        }
+
+        .url-pill {
+            flex: 1;
+            background: #2a2d36;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: .85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c7c9d1;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-shell">
+        <section id="authScreen" class="screen active-screen">
+            <div class="auth-wrap">
+                <div class="brand-logo"><i class="bi bi-bar-chart-line-fill"></i></div>
+                <h1 class="brand-title">YourDataAnalyst</h1>
+                <p class="brand-sub">AI-powered analytics for every business</p>
+                <div class="tab-toggle" role="tablist">
+                    <button type="button" class="tab-btn active" id="signInTab" onclick="switchAuthTab('signin')">Sign In</button>
+                    <button type="button" class="tab-btn" id="signUpTab" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+                <form id="authForm" onsubmit="handleLogin(event)">
+                    <div class="input-icon-group"><i class="bi bi-envelope"></i><input type="email" class="form-control" id="email" placeholder="Work Email" required></div>
+                    <div class="input-icon-group"><i class="bi bi-lock"></i><input type="password" class="form-control" id="password" placeholder="Password" required><button type="button" class="toggle-pass" onclick="togglePassword()"><i class="bi bi-eye" id="eyeIcon"></i></button></div>
+                    <div class="d-flex justify-content-between align-items-center remember-row"><div class="form-check"><input class="form-check-input" type="checkbox" id="rememberMe"><label class="form-check-label" for="rememberMe">Remember me</label></div><a href="#" class="forgot-link" onclick="return false;">Forgot password?</a></div>
+                    <button type="submit" class="btn-primary-brand" id="submitBtn">Sign In</button>
+                    <div class="divider"><span>or continue with</span></div>
+                    <button type="button" class="btn-outline-social"><i class="bi bi-google"></i> Continue with Google</button>
+                    <button type="button" class="btn-outline-social"><i class="bi bi-github"></i> Continue with GitHub</button>
+                    <button type="button" class="btn-outline-social"><i class="bi bi-briefcase"></i> Business Account (SSO)</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashScreen" class="screen">
+            <header class="dash-header">
+                <div>
+                    <h4 class="mb-0">Good evening, Sarah!</h4>
+                    <small class="text-muted">3 jobs running · 2 reports ready</small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="icon-btn" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+                    <div class="avatar-badge">SC</div>
+                </div>
+            </header>
+            <div class="day-strip" id="dayStrip"></div>
+            <div class="ai-box" id="aiBox">
+                <div class="ai-icon"><i class="bi bi-stars"></i></div>
+                <div class="ai-text">
+                    <div class="ai-title">AI Recommendation</div>
+                    <p>Your Q2 revenue dataset has 3 anomalies in columns F–H. Run the "Outlier Detection" template to clean before forecasting.</p>
+                </div>
+                <button class="ai-close" onclick="document.getElementById('aiBox').style.display='none'" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="stat-hero">
+                <div class="stat-hero-top"><span>Jobs completed today</span><button class="stat-arrow" aria-label="Expand"><i class="bi bi-arrow-up-right"></i></button></div>
+                <div class="stat-hero-number">153</div>
+                <div class="stat-hero-tags"><span class="tag-pill up"><i class="bi bi-graph-up-arrow"></i> +18% vs yesterday</span><span class="tag-plain">3 currently running</span></div>
+            </div>
+            <div class="mini-stats">
+                <div class="mini-card"><div class="mini-icon"><i class="bi bi-speedometer2"></i></div><div class="mini-up"><i class="bi bi-arrow-up"></i></div><div class="mini-number">4.2s</div><div class="mini-label">Avg Processing</div><div class="mini-delta down">−0.8s vs last week</div></div>
+                <div class="mini-card"><div class="mini-icon"><i class="bi bi-folder2"></i></div><div class="mini-up"><i class="bi bi-arrow-up"></i></div><div class="mini-number">47</div><div class="mini-label">Files Uploaded</div><div class="mini-delta up">+12 today</div></div>
+            </div>
+            <h6 class="section-title">Ask your data analyst</h6>
+            <form class="ask-box" onsubmit="handleAsk(event)">
+                <textarea class="ask-input" id="askInput" rows="2" placeholder='e.g. "Analyze sales by region for Q2 and flag any anomalies"'></textarea>
+                <div class="ask-toolbar"><button type="button" class="chip-btn" onclick="fillAsk('Summarize Q2 revenue by region')"><i class="bi bi-lightning-charge-fill"></i> Template</button><button type="submit" class="send-btn" aria-label="Send"><i class="bi bi-send-fill"></i></button></div>
+            </form>
+            <div class="suggestion-row"><button class="suggestion-chip" onclick="fillAsk('Summarize Q2 revenue by region')">Summarize Q2 revenue by region</button><button class="suggestion-chip" onclick="fillAsk('Find outliers in sales data')">Find outliers in sales data</button></div>
+            <div class="d-flex justify-content-between align-items-center section-title-row"><h6 class="section-title mb-0">Recent Jobs</h6><span class="total-pill" id="jobsCount">0 total</span></div>
+            <div class="timeline" id="jobsTimeline"></div>
+            <button class="upload-fab" onclick="handleUpload()"><i class="bi bi-file-earmark-arrow-up-fill"></i> Upload Data</button>
+        </section>
+
+        <div class="browser-chrome"><i class="bi bi-house-door-fill"></i><div class="url-pill"><i class="bi bi-sliders"></i> w.builtwithrocket.new</div><i class="bi bi-plus-lg"></i><i class="bi bi-app"></i><i class="bi bi-three-dots-vertical"></i></div>
+    </div>
+    <script>
+        const statusLabel = { completed: 'Completed', failed: 'Failed', pending: 'Pending', processing: 'Processing' };
+        const jobs = [
+            { id: 'B2-93', time: '08:24', title: 'Sales reconciliation', status: 'completed', tags: [['file-earmark-spreadsheet', 'Sheet'], ['graph-up', 'Revenue']], initials: 'AJ', person: 'Alyssa J.' },
+            { id: 'C9-17', time: '09:10', title: 'Expense categorization', status: 'processing', tags: [['bar-chart-line', 'Expenses'], ['shield-check', 'Audit']], initials: 'SR', person: 'Shayna R.' },
+            { id: 'D4-72', time: '10:38', title: 'Forecast model training', status: 'pending', tags: [['cpu', 'ML'], ['clock', 'Q3']], initials: 'MC', person: 'Mark C.' }
+        ];
+
+        function switchAuthTab(tab) {
+            document.getElementById('signInTab').classList.toggle('active', tab === 'signin');
+            document.getElementById('signUpTab').classList.toggle('active', tab === 'signup');
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = tab === 'signin' ? 'Sign In' : 'Create Account';
+        }
+
+        function togglePassword() {
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (password.type === 'password') {
+                password.type = 'text';
+                eyeIcon.className = 'bi bi-eye-slash';
+            } else {
+                password.type = 'password';
+                eyeIcon.className = 'bi bi-eye';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+            document.getElementById('authScreen').classList.remove('active-screen');
+            document.getElementById('dashScreen').classList.add('active-screen');
+        }
+
+        function fillAsk(text) {
+            const input = document.getElementById('askInput');
+            input.value = text;
+            input.focus();
+        }
+
+        function handleAsk(event) {
+            event.preventDefault();
+            const input = document.getElementById('askInput');
+            const question = input.value.trim();
+            if (!question) return;
+            alert('Sending to your data analyst:\n\n"' + question + '"');
+            input.value = '';
+        }
+
+        function handleUpload() {
+            alert('Open your file picker or drag-and-drop dialog to upload a dataset.');
+        }
+
+        function renderJobs() {
+            const wrap = document.getElementById('jobsTimeline');
+            wrap.innerHTML = '';
+            jobs.forEach(job => {
+                const row = document.createElement('div');
+                row.className = 'job-row';
+                const tagsHtml = job.tags.map(([icon, label]) => `<span class="job-tag"><i class="bi bi-${icon}"></i> ${label}</span>`).join('');
+                row.innerHTML = `
+                    <div class="job-time">${job.time}</div>
+                    <div class="job-dot ${job.status}"></div>
+                    <div class="job-card">
+                        <div class="job-card-top">
+                            <div class="job-title">${job.title}</div>
+                            <span class="status-pill ${job.status}">${statusLabel[job.status]}</span>
+                        </div>
+                        <div class="job-tags">${tagsHtml}</div>
+                        <div class="job-footer"><div class="job-person"><span class="person-badge">${job.initials}</span> ${job.person}</div><span class="job-id">${job.id}</span></div>
+                    </div>
+                `;
+                wrap.appendChild(row);
+            });
+            document.getElementById('jobsCount').textContent = `${jobs.length} total`;
+        }
+
+        function initDayStrip() {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const strip = document.getElementById('dayStrip');
+            days.forEach((day, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'day-item' + (index === 2 ? ' active' : '');
+                btn.innerHTML = `<span>${day}</span><span class="day-num">${10 + index}</span>`;
+                btn.onclick = () => document.querySelectorAll('.day-item').forEach(el => el.classList.toggle('active', el === btn));
+                strip.appendChild(btn);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            switchAuthTab('signin');
+            renderJobs();
+            initDayStrip();
+        });
+    </script>
+</body>
+</html>
